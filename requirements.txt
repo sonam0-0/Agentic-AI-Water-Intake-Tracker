@@ -1,0 +1,14 @@
+# LLM & AI Agent Frameworks
+langchain>=0.1.12
+llama-index>=0.7.0
+openai>=1.14.1
+
+# Backend (API)
+fastapi>=0.109.2
+uvicorn>=0.27.0
+
+# Database
+SQLAlchemy>=2.0.27
+
+# Environment variables
+python-dotenv>=1.0.1

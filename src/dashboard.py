@@ -1,9 +1,10 @@
 import streamlit as st
 import pandas as pd
 from datetime import datetime
-from src.agent import WaterIntakeAgent
-from src.database import log_intake, get_intake_history
-
+# from src.agent import WaterIntakeAgent
+# from src.database import log_intake, get_intake_history
+from agent import WaterIntakeAgent
+from database import log_intake, get_intake_history
 # Session state initialization
 if "tracker_started" not in st.session_state:
     st.session_state.tracker_started = False

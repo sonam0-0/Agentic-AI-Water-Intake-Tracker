@@ -32,7 +32,7 @@
     
 import os
 from dotenv import load_dotenv
-from langchain.llms import OpenAI  # use OpenAI instead of ChatOpenAI
+from langchain_openai import OpenAI  # use OpenAI instead of ChatOpenAI
 
 # Load your OpenAI API key from .env
 load_dotenv()
@@ -41,7 +41,7 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 # Initialize LLM
 llm = OpenAI(
     openai_api_key=OPENAI_API_KEY,
-    model_name="gpt-4",       # same as before
+    model="gpt-4o-mini",       # same as before
     temperature=0.5
 )
 
@@ -51,13 +51,24 @@ class WaterIntakeAgent:
         self.history = []
 
     def analyze_intake(self, intake_ml):
+    
         prompt = f"""
-        You are a hydration assistant. The user has consumed {intake_ml} ml of water today.
-        Provide a hydration status and suggest if they need to drink more water.
+        The user has consumed {intake_ml} ml of water today.
+        Give hydration advice in 1-2 sentences.
         """
-        response = llm(prompt)  # call llm directly with the prompt
-        self.history.append((intake_ml, response))
-        return response
+
+        try:
+            response = llm.invoke(prompt)
+            return response.content
+
+        except Exception:
+            # fallback logic
+            if intake_ml < 1000:
+                return "Your water intake is low. Try drinking more water."
+            elif intake_ml < 2000:
+                return "Your hydration is moderate. A bit more water would help."
+            else:
+                return "Great! Your hydration level looks good today."
 
 if __name__ == "__main__":
     agent = WaterIntakeAgent()
